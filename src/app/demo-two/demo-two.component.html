@@ -1,0 +1,55 @@
+<!-- LocalRef: A Local Reference in Angular is a way 
+ to directly access an HTML element 
+ (like textbox, dropdown, checkbox, button, etc.) 
+ inside the template using the # symbol. -->
+ 
+<!-- student-registration -->
+<div class="container mt-5">
+  <div class="card shadow-lg p-4">
+    <h2 class="text-center mb-4">📝 Student Registration</h2>
+
+    <!-- 🧑‍🎓 Student Name (Textbox with Local Ref) -->
+    <div class="mb-3">
+      <label for="name" class="form-label">👩‍🎓 Student Name:</label>
+      <input
+        type="text"
+        id="name"
+        #studentName
+        class="form-control"
+        placeholder="✍️ Enter your name"
+      />
+    </div>
+
+    <!-- 📚 Course Selection (Dropdown with Local Ref) -->
+    <div class="mb-3">
+      <label for="course" class="form-label">📚 Select Course:</label>
+      <select id="course" #stuCourse class="form-select">
+        <option value="">-- 🎯 Choose Course --</option>
+        <option value="Angular">⚡ Angular</option>
+        <option value="DotNet">💻 .NET Core</option>
+        <option value="SQL">🗄️ SQL Server</option>
+      </select>
+    </div>
+
+    <!-- ✅ Terms Agreement (Checkbox with Local Ref) -->
+    <div class="form-check mb-3">
+      <input
+        type="checkbox"
+        id="agree"
+        #agreeTerms
+        class="form-check-input"
+      />
+      <label for="agree" class="form-check-label">
+        I agree to the terms & conditions
+      </label>
+    </div>
+
+    <!-- 🚀 Register Button -->
+    <button
+      class="btn btn-success w-100"
+      (click)="register(studentName.value, stuCourse.value, agreeTerms.checked)"
+    >
+      🚀 Register Now
+    </button>
+  </div>
+</div>
