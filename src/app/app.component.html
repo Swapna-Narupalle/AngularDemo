@@ -1,2 +1,24 @@
 <!-- <app-demo-one></app-demo-one> -->
-<app-demo-two></app-demo-two>
+<!-- <app-demo-two></app-demo-two> -->
+
+<!-- @Input: In Angular, @Input() is a decorator used to
+  pass data from a parent component to a child component. -->
+
+<!-- ElementRef: ElementRef is a class in Angular that 
+ is used to access and manipulate the native DOM element 
+  directly through its nativeElement property. -->
+
+<div style="margin: 10px; padding: 20px; border: 5px solid rebeccapurple;">
+<p><strong>Parent Works......</strong></p>
+
+<p #paraElementref1>This is First paragraph</p>
+
+<p #paraElementref2>This is Second paragraph</p>
+
+{{empName}}
+
+<app-demothree
+ [test]="paraElementref1"
+ [test1]="viewchild"
+ [catchInput]="empName"></app-demothree>
+ </div>
